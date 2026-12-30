@@ -1,0 +1,446 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #172554;
+            color: white;
+            padding: 25px 18px;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .menu-title {
+            font-size: 12px;
+            color: #94a3b8;
+            margin: 25px 10px 12px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .sidebar .logout {
+            background: #dc2626;
+            color: white;
+            margin-top: 30px;
+        }
+
+        .sidebar .logout:hover {
+            background: #b91c1c;
+        }
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .topbar h2 {
+            font-size: 25px;
+        }
+
+        .profile {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000008;
+            font-weight: 600;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #1d4ed8, #6366f1);
+            padding: 35px;
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #e0e7ff;
+            font-size: 15px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px #00000008;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .card h1 {
+            font-size: 32px;
+            color: #1e40af;
+        }
+
+        .table-section {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .table-header h2 {
+            font-size: 20px;
+        }
+
+        .search {
+            padding: 11px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+            text-align: left;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .status {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .add-btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+        }
+
+        @media(max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                width: 75px;
+                padding: 15px 8px;
+            }
+
+            .logo {
+                font-size: 15px;
+            }
+
+            .sidebar a {
+                font-size: 11px;
+                padding: 12px 5px;
+                text-align: center;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .main {
+                margin-left: 75px;
+                width: calc(100% - 75px);
+                padding: 15px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .table-section {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 550px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">🎓 Student<span>Hub</span></div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="/" class="active">📊 Dashboard</a>
+        <a href="/add/">➕ Add Student</a>
+        <a href="/students/">👨‍🎓 Student List</a>
+
+        <p class="menu-title">MANAGEMENT</p>
+
+        <a href="/admin/">⚙️ Admin Panel</a>
+
+        <a href="{% url 'logout' %}" class="logout">
+            🚪 Logout
+        </a>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <div class="topbar">
+
+            <h2>Dashboard</h2>
+
+            <div class="profile">
+                👤 Welcome, {{ request.user.username }}
+            </div>
+
+        </div>
+
+        <!-- WELCOME -->
+        <section class="welcome">
+
+            <h1>Welcome to StudentHub! 👋</h1>
+
+            <p>
+                Manage student information easily with
+                your Student Database Management System.
+            </p>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="cards">
+
+            <div class="card">
+                <div class="card-icon">👨‍🎓</div>
+                <h3>Total Students</h3>
+                <h1>{{ total_students|default:0 }}</h1>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🏢</div>
+                <h3>Total Departments</h3>
+                <h1>{{ total_departments|default:0 }}</h1>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3>Database Status</h3>
+                <h1 style="font-size:23px;color:#16a34a;">
+                    Active
+                </h1>
+            </div>
+
+        </section>
+
+        <!-- STUDENT TABLE -->
+        <section class="table-section">
+
+            <div class="table-header">
+
+                <h2>Recent Students</h2>
+
+                <input
+                    type="text"
+                    class="search"
+                    id="searchInput"
+                    placeholder="Search students..."
+                >
+
+                <a href="/add/" class="add-btn">
+                    + Add Student
+                </a>
+
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable">
+
+                    {% for student in students %}
+
+                    <tr>
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.department }}</td>
+                        <td>
+                            <span class="status">Active</span>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No students found. Add your first student!
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+
+    searchInput.addEventListener("keyup", function() {
+
+        let filter = searchInput.value.toLowerCase();
+
+        let rows = document.querySelectorAll("#studentTable tr");
+
+        rows.forEach(function(row) {
+            let text = row.innerText.toLowerCase();
+            row.style.display = text.includes(filter) ? "" : "none";
+        });
+
+    });
+</script>
+
+</body>
+</html>

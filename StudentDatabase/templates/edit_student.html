@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student | StudentHub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Student</h1>
+    <p>Update student information</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Student ID</label>
+        <input type="text" name="student_id" value="{{ student.student_id }}" required>
+
+        <label>Student Name</label>
+        <input type="text" name="name" value="{{ student.name }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ student.email }}" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone" value="{{ student.phone }}" maxlength="10" required>
+
+        <label>Gender</label>
+        <select name="gender" required>
+            <option value="Male" {% if student.gender == "Male" %}selected{% endif %}>Male</option>
+            <option value="Female" {% if student.gender == "Female" %}selected{% endif %}>Female</option>
+            <option value="Other" {% if student.gender == "Other" %}selected{% endif %}>Other</option>
+        </select>
+
+        <label>Department</label>
+        <input type="text" name="department" value="{{ student.department }}" required>
+
+        <label>Year of Study</label>
+        <input type="number" name="year" value="{{ student.year }}" min="1" max="5" required>
+
+        <label>Date of Birth</label>
+        <input type="date" name="dob" value="{{ student.dob|date:'Y-m-d' }}" required>
+
+        <label>Address</label>
+        <textarea name="address" rows="4" required>{{ student.address }}</textarea>
+
+        <button type="submit">Update Student</button>
+    </form>
+
+    <a href="/students/" class="back">← Back to Student List</a>
+
+</div>
+
+</body>
+</html>
